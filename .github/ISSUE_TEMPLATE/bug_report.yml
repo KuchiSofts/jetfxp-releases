@@ -1,0 +1,74 @@
+name: Bug report
+description: Something does not work as expected
+title: "bug: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please use demo data only: do not paste real host names, IP addresses, user names,
+        passwords or keys. Replace them with `example.com`, `192.0.2.10` and `demo`.
+        Security problems: do not open an issue, use **Security -> Report a vulnerability** instead.
+  - type: input
+    id: version
+    attributes:
+      label: JetFXP version (Help > About)
+      placeholder: "0.2.357"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: ["Windows 11", "Windows 10", "macOS", "Linux (Debian/Ubuntu)", "Linux (Fedora)", "Linux (other)"]
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options: ["FTP", "FTPS", "SFTP", "FXP / server to server", "Transfer queue", "File panes", "Terminal", "Editor / auto-upload",
+                "Permissions / CHMOD", "Skins / look", "Languages / RTL", "Installer / update", "Other"]
+  - type: input
+    id: server
+    attributes:
+      label: Server software (if known)
+      placeholder: "vsftpd 3.0.5, OpenSSH 9.6, IIS FTP ..."
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Connect to ftp://demo@example.com
+        2. Select a folder and press Download
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Status window log (redacted)
+      description: Right-click the Status window -> Copy to Clipboard. Remove anything private.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I removed passwords, keys, real host names and personal data from this report.
+          required: true
+        - label: I searched existing issues.
+          required: true

@@ -1,0 +1,41 @@
+name: Feature request
+description: Suggest a new feature or a change in behavior
+title: "feat: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search the open and closed issues first, the idea may already be there.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should it work? Menus, shortcuts, dialogs, defaults.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: ["Parity with the classic client behavior", "New idea (not in the classic client)", "Look and feel / skin", "Translation / language", "Other"]
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Clean-room
+      options:
+        - label: My request does not include code, images or text copied from another product.
+          required: true
